@@ -42,6 +42,12 @@ THREAD_COUNT=35  RAMPUP_SECONDS=30  LOOP_COUNT=100  DURATION_SECONDS=300
 
 In the CDP perf environment these are set from the Portal. Locally they are set via the Tilt dashboard — see the perf-testing guide linked above.
 
+## Private beta access
+
+The service shows a page only to a browser that has entered an invited email address on `/private-beta-signup`. Every thread group therefore starts each iteration with a **Private beta access (not measured)** transaction, outside the journey it times: it loads the access page and submits an invited email address, and the cookie manager keeps the access cookie for the rest of the iteration. Each iteration starts with no cookies, so the step runs every time.
+
+The address it submits is `PRIVATE_BETA_EMAIL` (default `nrfjourneytests@gmail.com`). It has to be on the invite list of the environment under test: add it on the private beta users pages of that environment's admin before a run.
+
 ## Licence
 
 THIS INFORMATION IS LICENSED UNDER THE CONDITIONS OF THE OPEN GOVERNMENT LICENCE found at:
